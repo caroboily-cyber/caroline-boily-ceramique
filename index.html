@@ -247,7 +247,7 @@
       display: grid; grid-template-columns: repeat(4,1fr); gap: 20px;
     }
 
-    .coll-card { display: flex; flex-direction: column; }
+    .coll-card { display: flex; flex-direction: column; color: inherit; text-decoration: none; cursor: pointer; }
 
     .coll-img {
       overflow: hidden; aspect-ratio: 1/1;
@@ -289,6 +289,7 @@
     }
     .coll-more::after { content: '→'; }
     .coll-card:hover .coll-more { gap: 10px; }
+    .coll-card:hover .coll-tag { color: var(--slate-dk); }
 
     /* ===================================================
        BOUTIQUE
@@ -641,33 +642,33 @@
 
     <div class="coll-grid">
 
-      <div class="coll-card fi">
+      <a href="#boutique" class="coll-card fi" data-coll="blizzard">
         <div class="coll-img">
           <img src="images/Blizzard-bols-3.jpg" alt="Collection Blizzard">
         </div>
         <span class="coll-tag">01 — Blizzard</span>
-      </div>
+      </a>
 
-      <div class="coll-card fi">
+      <a href="#boutique" class="coll-card fi" data-coll="montagnarde">
         <div class="coll-img">
           <img src="images/Montagnarde_bol-3.jpg" alt="Collection Montagnarde">
         </div>
         <span class="coll-tag">02 — Montagnarde</span>
-      </div>
+      </a>
 
-      <div class="coll-card fi">
+      <a href="#boutique" class="coll-card fi" data-coll="forestiere">
         <div class="coll-img">
           <img src="images/Forestiere-tasse1a.jpg" alt="Collection Forestière" style="object-position: center bottom;">
         </div>
         <span class="coll-tag">03 — Forestière</span>
-      </div>
+      </a>
 
-      <div class="coll-card fi">
+      <a href="#boutique" class="coll-card fi" data-coll="uniques">
         <div class="coll-img">
           <img src="images/unique3.jpg" alt="Collection Les Uniques">
         </div>
         <span class="coll-tag">04 — Les Uniques</span>
-      </div>
+      </a>
 
     </div>
 
@@ -943,6 +944,7 @@
       const catMatch  = activeCat  === 'tout'      || card.dataset.cat        === activeCat;
       const collMatch = activeColl === 'tout-coll' || card.dataset.collection === activeColl;
       card.classList.toggle('is-hidden', !catMatch || !collMatch);
+      card.style.order = '';
     });
   }
 
@@ -954,6 +956,16 @@
       if (type === 'cat')  activeCat  = btn.dataset.filter;
       if (type === 'coll') activeColl = btn.dataset.filter;
       applyFilters();
+    });
+  });
+
+  document.querySelectorAll('.coll-card[data-coll]').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelector('.shop-filter[data-type="cat"][data-filter="tout"]').click();
+      document.querySelector('.shop-filter[data-type="coll"][data-filter="tout-coll"]').click();
+      document.querySelectorAll('#prod-grid .prod-card').forEach(p => {
+        p.style.order = p.dataset.collection === card.dataset.coll ? 0 : 1;
+      });
     });
   });
 </script>
