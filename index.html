@@ -991,8 +991,7 @@
           stockEl.textContent = 'Épuisé · sur commande';
           stockEl.style.color = 'var(--text-lt)';
         } else if (qty === 1) {
-          const isFinDeLot = card.querySelector('.badge-lot') !== null;
-          stockEl.textContent = isFinDeLot ? 'Dernière pièce !' : 'Actuellement en production';
+          stockEl.textContent = 'Dernière pièce !';
           stockEl.style.color = '#c0622a';
         } else if (qty <= 3) {
           stockEl.textContent = `Plus que ${qty} en stock`;
