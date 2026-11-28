@@ -460,6 +460,53 @@
     }
 
     /* ===================================================
+       VUE AGRANDIE (photos et vidéo)
+    =================================================== */
+    .prod-img { cursor: zoom-in; }
+    .prod-badge {
+      position: absolute; right: 10px; bottom: 10px; z-index: 2; pointer-events: none;
+      background: rgba(30,32,40,.78); color: #fff;
+      font-size: .65rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+      padding: 4px 9px; border-radius: var(--rad);
+    }
+    .viewer {
+      position: fixed; inset: 0; z-index: 400;
+      background: rgba(15,20,26,.96);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .viewer[hidden] { display: none; }
+    .viewer-stage { display: flex; align-items: center; justify-content: center; }
+    .viewer-stage img, .viewer-stage video {
+      max-width: 92vw; max-height: 86vh; width: auto; height: auto;
+      display: block; object-fit: contain;
+    }
+    .viewer-close, .viewer-nav {
+      position: absolute; background: none; border: 0; color: #fff;
+      cursor: pointer; line-height: 1;
+    }
+    .viewer-close:focus:not(:focus-visible), .viewer-nav:focus:not(:focus-visible) { outline: none; }
+    .viewer-close, .viewer-nav {
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.16); border-radius: 50%;
+      transition: background .2s;
+    }
+    .viewer-close:hover, .viewer-nav:hover { background: rgba(255,255,255,.32); }
+    .viewer-close { top: 16px; right: 16px; width: 52px; height: 52px; font-size: 2rem; }
+    .viewer-nav { top: 50%; transform: translateY(-50%); width: 64px; height: 64px; font-size: 2.8rem; padding: 0 0 6px; }
+    .viewer-prev { left: 24px; }
+    .viewer-next { right: 24px; }
+    @media (max-width: 640px) {
+      .viewer-nav { width: 54px; height: 54px; font-size: 2.4rem; }
+      .viewer-prev { left: 10px; }
+      .viewer-next { right: 10px; }
+      .viewer-close { top: 12px; right: 12px; }
+    }
+    .viewer-count {
+      position: absolute; bottom: 16px; left: 0; right: 0; text-align: center;
+      color: rgba(255,255,255,.8); font-size: .75rem; letter-spacing: .14em;
+    }
+
+    /* ===================================================
        PANIER
     =================================================== */
     .cart-btn {
@@ -658,14 +705,14 @@
 
       <a href="#boutique" class="coll-card fi" data-coll="forestiere">
         <div class="coll-img">
-          <img src="images/Forestiere-tasse1a.jpg" alt="Collection Forestière" style="object-position: center bottom;">
+          <img src="images/Forestiere-tasse1.jpg" alt="Collection Forestière" style="object-position: center bottom;">
         </div>
         <span class="coll-tag">03 — Forestière</span>
       </a>
 
       <a href="#boutique" class="coll-card fi" data-coll="uniques">
         <div class="coll-img">
-          <img src="images/unique3.jpg" alt="Collection Les Uniques">
+          <img src="images/Unique3.jpg" alt="Collection Les Uniques">
         </div>
         <span class="coll-tag">04 — Les Uniques</span>
       </a>
@@ -726,9 +773,9 @@
     <div class="prod-grid" id="prod-grid">
 
       <!-- TASSES -->
-      <div class="prod-card fi" data-cat="tasses" data-collection="blizzard">
+      <div class="prod-card fi" data-cat="tasses" data-collection="blizzard" data-photos="images/Blizzard-tasse-2.jpg">
         <div class="prod-img">
-          <img src="images/Blizzard-tasse-cafe1a.jpg" alt="Blizzard · Tasse 12 oz">
+          <img src="images/Blizzard-tasse-1.jpg" alt="Blizzard · Tasse 12 oz">
         </div>
         <h4 class="prod-name">Blizzard · Tasse 12 oz</h4>
         <p class="prod-desc">Parfaite pour le café au lait. Va au lave-vaisselle et au micro-ondes.</p>
@@ -738,9 +785,9 @@
         </div>
       </div>
 
-      <div class="prod-card fi" data-cat="tasses" data-collection="forestiere">
+      <div class="prod-card fi" data-cat="tasses" data-collection="forestiere" data-photos="images/Forestiere_tasse2.jpg,images/Forestiere-tasse3.jpg">
         <div class="prod-img">
-          <img src="images/Forestiere-tasse1a.jpg" alt="Forestière · Tasse 10 oz">
+          <img src="images/Forestiere-tasse1.jpg" alt="Forestière · Tasse 10 oz">
         </div>
         <h4 class="prod-name">Forestière · Tasse 10 oz</h4>
         <p class="prod-desc">Parfaite pour le café filtre du matin. Va au lave-vaisselle et au micro-ondes.</p>
@@ -750,9 +797,9 @@
         </div>
       </div>
 
-      <div class="prod-card fi" data-cat="tasses">
+      <div class="prod-card fi" data-cat="tasses" data-photos="images/Fin-de-lot_grande-tasse2.jpg">
         <div class="prod-img">
-          <img src="images/Fin-de-lot_grande-tasse2.jpg" alt="Grande tasse 16 oz">
+          <img src="images/Fin-de-lot_grande-tasse1.jpg" alt="Grande tasse 16 oz">
           <span class="badge-lot">Fin de lot</span>
         </div>
         <h4 class="prod-name">Grande tasse 16 oz</h4>
@@ -764,9 +811,9 @@
       </div>
 
       <!-- ASSIETTES -->
-      <div class="prod-card fi" data-cat="assiettes" data-collection="blizzard">
+      <div class="prod-card fi" data-cat="assiettes" data-collection="blizzard" data-photos="images/blizzard_assiette-creuse2.jpg,images/blizzard_assiette-creuse3.jpg">
         <div class="prod-img">
-          <img src="images/blizzard_assiette-creuse3.jpg" alt="Blizzard · Assiette creuse">
+          <img src="images/blizzard_assiette-creuse1.jpg" alt="Blizzard · Assiette creuse">
         </div>
         <h4 class="prod-name">Blizzard · Assiette creuse</h4>
         <p class="prod-desc">Diamètre : 8,25''. Idéale pour les pâtes et les risottos. Va au lave-vaisselle et au micro-ondes.</p>
@@ -776,9 +823,9 @@
         </div>
       </div>
 
-      <div class="prod-card fi" data-cat="assiettes" data-collection="forestiere">
+      <div class="prod-card fi" data-cat="assiettes" data-collection="forestiere" data-photos="images/Forestiere_Assiette-2.jpg,images/Forestiere_Assiette-3.jpg">
         <div class="prod-img">
-          <img src="images/Forestiere_Assiettes-2a.jpg" alt="Forestière · Assiette">
+          <img src="images/Forestiere_Assiette-1.jpg" alt="Forestière · Assiette">
         </div>
         <h4 class="prod-name">Forestière · Assiette</h4>
         <p class="prod-desc">Idéale pour les plats principaux. Diamètre : 9''. Va au lave-vaisselle et au micro-ondes.</p>
@@ -789,9 +836,9 @@
       </div>
 
       <!-- BOLS -->
-      <div class="prod-card fi" data-cat="bols" data-collection="blizzard">
+      <div class="prod-card fi" data-cat="bols" data-collection="blizzard" data-photos="images/Blizzard-bols-2.jpg,images/Blizzard-bols-3.jpg">
         <div class="prod-img">
-          <img src="images/Blizzard-bols-2b.jpg" alt="Blizzard · Bol">
+          <img src="images/Blizzard-bols-1.jpg" alt="Blizzard · Bol">
         </div>
         <h4 class="prod-name">Blizzard · Bol</h4>
         <p class="prod-desc">Diamètre : 5,5'' — Hauteur : 3,5''. Idéal pour les céréales, les soupes... et les repas relaxes sur le sofa. Va au lave-vaisselle et au micro-ondes.</p>
@@ -801,9 +848,9 @@
         </div>
       </div>
 
-      <div class="prod-card fi" data-cat="bols" data-collection="montagnarde">
+      <div class="prod-card fi" data-cat="bols" data-collection="montagnarde" data-photos="images/Montagnarde_bol-2.jpg,images/Montagnarde_bol-3.jpg">
         <div class="prod-img">
-          <img src="images/Montagnarde_bol-2.jpg" alt="Montagnarde · Bol">
+          <img src="images/Montagnarde_bol-1.jpg" alt="Montagnarde · Bol">
         </div>
         <h4 class="prod-name">Montagnarde · Bol</h4>
         <p class="prod-desc">Idéal pour les céréales, les soupes... et les repas relaxes sur le sofa. Diamètre : 5,5'' — Hauteur : 3,5''. Va au lave-vaisselle et au micro-ondes.</p>
@@ -814,7 +861,7 @@
       </div>
 
       <!-- AUTRE -->
-      <div class="prod-card fi" data-cat="autre" data-collection="montagnarde">
+      <div class="prod-card fi" data-cat="autre" data-collection="montagnarde" data-photos="images/Montagnarde_Poubelle-de-table2.jpg">
         <div class="prod-img">
           <img src="images/Montagnarde_Poubelle-de-table1.jpg" alt="Montagnarde · Poubelle de table">
         </div>
@@ -825,9 +872,9 @@
           <button class="btn-buy" onclick="addToCart('Montagnarde · Poubelle de table', 68.50)">+ Panier</button>
         </div>
       </div>
-      <div class="prod-card fi" data-cat="tasses" data-collection="montagnarde">
+      <div class="prod-card fi" data-cat="tasses" data-collection="montagnarde" data-photos="images/Montagnarde_Gobelet-2.jpg">
         <div class="prod-img">
-          <img src="images/Montagnarde-gobelet1.jpg" alt="Montagnarde · Gobelet 8 oz">
+          <img src="images/Montagnarde_Gobelet-1.jpg" alt="Montagnarde · Gobelet 8 oz">
         </div>
         <h4 class="prod-name">Montagnarde · Gobelet 8 oz</h4>
         <p class="prod-desc">Parfait pour le thé ou un café americano. 250 ml (8 oz). Va au lave-vaisselle et au micro-ondes.</p>
@@ -968,6 +1015,113 @@
       });
     });
   });
+</script>
+
+<script>
+  // ===================================================
+  // VUE AGRANDIE: photos supplémentaires (data-photos) et vidéo (data-video)
+  // ===================================================
+  (function () {
+    const viewer = document.createElement('div');
+    viewer.className = 'viewer';
+    viewer.hidden = true;
+    viewer.setAttribute('role', 'dialog');
+    viewer.setAttribute('aria-modal', 'true');
+    viewer.innerHTML =
+      '<button class="viewer-close" aria-label="Fermer">&times;</button>' +
+      '<button class="viewer-nav viewer-prev" aria-label="Précédent">&#8249;</button>' +
+      '<div class="viewer-stage"></div>' +
+      '<button class="viewer-nav viewer-next" aria-label="Suivant">&#8250;</button>' +
+      '<div class="viewer-count"></div>';
+    document.body.appendChild(viewer);
+
+    const stage = viewer.querySelector('.viewer-stage');
+    const prev  = viewer.querySelector('.viewer-prev');
+    const next  = viewer.querySelector('.viewer-next');
+    const count = viewer.querySelector('.viewer-count');
+    let slides = [];
+    let index = 0;
+
+    function slidesFor(card) {
+      const img = card.querySelector('.prod-img img');
+      const list = [{ type: 'image', src: img.getAttribute('src'), alt: img.alt }];
+      (card.dataset.photos || '').split(',').map(s => s.trim()).filter(Boolean)
+        .forEach(src => list.push({ type: 'image', src, alt: img.alt }));
+      if (card.dataset.video) list.push({ type: 'video', src: card.dataset.video });
+      return list;
+    }
+
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      const slide = slides[index];
+      stage.innerHTML = '';
+      let el;
+      if (slide.type === 'video') {
+        el = document.createElement('video');
+        el.controls = true;
+        el.playsInline = true;
+        el.preload = 'metadata';
+        el.src = slide.src;
+      } else {
+        el = document.createElement('img');
+        el.src = slide.src;
+        el.alt = slide.alt || '';
+      }
+      stage.appendChild(el);
+      const many = slides.length > 1;
+      prev.hidden = next.hidden = count.hidden = !many;
+      count.textContent = (index + 1) + ' / ' + slides.length;
+    }
+
+    function open(card) {
+      slides = slidesFor(card);
+      show(0);
+      viewer.hidden = false;
+      document.body.style.overflow = 'hidden';
+      viewer.querySelector('.viewer-close').focus();
+    }
+
+    function close() {
+      viewer.hidden = true;
+      stage.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('#prod-grid .prod-card').forEach(card => {
+      const extra = (card.dataset.photos || '').split(',').filter(s => s.trim()).length;
+      const total = 1 + extra;
+      const parts = [];
+      if (total > 1) parts.push(total + ' photos');
+      if (card.dataset.video) parts.push('vidéo');
+      if (parts.length) {
+        const badge = document.createElement('span');
+        badge.className = 'prod-badge';
+        badge.textContent = parts.join(' · ');
+        card.querySelector('.prod-img').appendChild(badge);
+      }
+      card.querySelector('.prod-img').addEventListener('click', () => open(card));
+    });
+
+    prev.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    viewer.querySelector('.viewer-close').addEventListener('click', close);
+    viewer.addEventListener('click', e => { if (e.target === viewer || e.target === stage) close(); });
+    document.addEventListener('keydown', e => {
+      if (viewer.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft' && slides.length > 1) show(index - 1);
+      if (e.key === 'ArrowRight' && slides.length > 1) show(index + 1);
+    });
+
+    let startX = null;
+    viewer.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    viewer.addEventListener('touchend', e => {
+      if (startX === null || slides.length < 2) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  })();
 </script>
 
 <script>
