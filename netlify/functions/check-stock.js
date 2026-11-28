@@ -1,47 +1,40 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const { PRODUCTS, resolveIds } = require('./lib/resolve');
 
-// Payment Link IDs pour vérifier le stock restant
-const PAYMENT_LINKS = {
-  'Blizzard · Tasse 12 oz':          'plink_1T7OX5Py5tPWAdRZNELezt1y',
-  'Forestière · Tasse 10 oz':        'plink_1T7OIbPy5tPWAdRZgpGdFkgo',
-  'Grande tasse 16 oz':              'plink_1T7OT2Py5tPWAdRZTpw0PMsL',
-  'Blizzard · Assiette creuse':      'plink_1T7OXzPy5tPWAdRZWIrCVETO',
-  'Forestière · Assiette':           'plink_1T7OWcPy5tPWAdRZgeNnJnvH',
-  'Blizzard · Bol':                  'plink_1T7OYfPy5tPWAdRZys58krtM',
-  'Montagnarde · Bol':               'plink_1T7OZ6Py5tPWAdRZJnCQmK6g',
-  'Montagnarde · Poubelle de table': 'plink_1T7OViPy5tPWAdRZVGC4fAMT',
-  'Montagnarde · Gobelet 8 oz':      'plink_1UcyVKPy5tPWAdRZoS0Q9qKx',
-};
+// Stock = champ « stock » (métadonnée) du produit Stripe, baissé par stripe-webhook.js à chaque paiement.
+// Sans champ « stock » sur un produit, on retombe sur la limite du lien de paiement.
+async function stockFor(name, cfg) {
+  const { product } = await resolveIds(stripe, name);
+  const p = await stripe.products.retrieve(product);
+  const n = parseInt(p.metadata && p.metadata.stock, 10);
+  if (Number.isFinite(n)) return Math.max(0, n);
+
+  const link = await stripe.paymentLinks.retrieve(cfg.link);
+  const limit = link.restrictions?.completed_sessions?.limit ?? null;
+  const count = link.restrictions?.completed_sessions?.count ?? 0;
+  if (!link.active) return 0;
+  if (limit !== null) return limit - count;
+  return null;
+}
 
 exports.handler = async () => {
   try {
     const stock = {};
-
     await Promise.all(
-      Object.entries(PAYMENT_LINKS).map(async ([name, linkId]) => {
-        const link = await stripe.paymentLinks.retrieve(linkId);
-        const limit = link.restrictions?.completed_sessions?.limit ?? null;
-        const count = link.restrictions?.completed_sessions?.count ?? 0;
-
-        if (!link.active) {
-          stock[name] = 0;
-        } else if (limit !== null) {
-          stock[name] = limit - count;
-        } else {
-          stock[name] = null; // pas de limite définie
+      Object.entries(PRODUCTS).map(async ([name, cfg]) => {
+        try {
+          stock[name] = await stockFor(name, cfg);
+        } catch (e) {
+          // un produit en erreur n'empêche pas les autres de s'afficher
         }
       })
     );
-
     return {
       statusCode: 200,
       headers: { 'Cache-Control': 'no-store' },
       body: JSON.stringify(stock),
     };
   } catch (err) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: err.message }),
-    };
+    return { statusCode: 500, body: JSON.stringify({ error: err.message }) };
   }
 };

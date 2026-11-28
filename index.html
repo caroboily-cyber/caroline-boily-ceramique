@@ -1107,7 +1107,7 @@
       if (data.url) {
         window.location.href = data.url;
       } else {
-        alert('Erreur lors de la création du paiement.');
+        alert(data.error || 'Erreur lors de la création du paiement.');
         btnCheckout.disabled = false;
         btnCheckout.textContent = 'Passer au paiement';
       }
