@@ -3,3 +3,14 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Ancienne page « À propos » retirée : on renvoie vers l'accueil
+[[redirects]]
+  from = "/apropos.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/apropos"
+  to = "/"
+  status = 301
