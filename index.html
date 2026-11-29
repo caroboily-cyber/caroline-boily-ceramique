@@ -6,9 +6,7 @@
   <meta name="description" content="Caroline Boily — Céramique artisanale tournée à la main à Montréal. Pièces uniques pour votre quotidien.">
   <title>Caroline Boily — Céramique Artisanale · Montréal</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&family=Nunito:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts.css">
 
   <style>
     /* ===================================================
@@ -599,6 +597,26 @@
     }
     .btn-checkout:hover { background: var(--slate-dk); }
     .btn-checkout:disabled { opacity: .6; cursor: not-allowed; }
+
+    /* ===================================================
+       MESSAGE DE REMERCIEMENT (retour du paiement)
+    =================================================== */
+    .thanks {
+      position: fixed; top: 110px; left: 50%; transform: translateX(-50%); z-index: 150;
+      width: calc(100% - 32px); max-width: 560px;
+      background: var(--snow); color: var(--text);
+      border: 1px solid var(--border); border-left: 3px solid var(--slate);
+      box-shadow: 0 6px 28px rgba(30,32,40,.12);
+      padding: 18px 48px 18px 22px; font-size: .92rem; line-height: 1.6;
+    }
+    .thanks[hidden] { display: none; }
+    .thanks strong { display: block; font-weight: 500; color: var(--dark); margin-bottom: 2px; }
+    .thanks a { color: var(--slate-dk); text-decoration: underline; }
+    .thanks-close {
+      position: absolute; top: 8px; right: 10px; background: none; border: none;
+      cursor: pointer; font-size: 1.4rem; line-height: 1; color: var(--text-lt);
+    }
+    .thanks-close:hover { color: var(--dark); }
   </style>
 </head>
 <body>
@@ -636,6 +654,13 @@
   <a href="#collections" onclick="closeDrawer()">Collections</a>
   <a href="#boutique"    onclick="closeDrawer()">Boutique</a>
   <a href="apropos.html">À propos</a>
+</div>
+
+<!-- MESSAGE DE REMERCIEMENT (affiché seulement au retour du paiement) -->
+<div class="thanks" id="thanks" role="status" hidden>
+  <button class="thanks-close" id="thanks-close" aria-label="Fermer">&times;</button>
+  <strong>Merci pour votre commande !</strong>
+  Votre paiement a bien été reçu. Un courriel de confirmation vous sera envoyé par Stripe. Pour toute question, écrivez-moi à <a href="mailto:poterie@cboily.ca">poterie@cboily.ca</a>.
 </div>
 
 <!-- PANIER -->
@@ -919,7 +944,7 @@
       <ul>
         <li><a href="#collections">Collections</a></li>
         <li><a href="#boutique">Boutique</a></li>
-        
+        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
       </ul>
     </div>
 
@@ -1254,6 +1279,16 @@
     cart.splice(idx, 1);
     renderCart();
   }
+
+  // Message de remerciement au retour du paiement (aucun suivi, rien n'est envoyé nulle part)
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('commande') !== 'merci') return;
+    const box = document.getElementById('thanks');
+    box.hidden = false;
+    document.getElementById('thanks-close').addEventListener('click', () => { box.hidden = true; });
+    history.replaceState(null, '', window.location.pathname + window.location.hash);
+  })();
 
   btnCheckout.addEventListener('click', async () => {
     btnCheckout.disabled = true;

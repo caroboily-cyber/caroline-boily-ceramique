@@ -6,9 +6,7 @@
   <meta name="description" content="Caroline Boily — Céramiste à Montréal. Grès moucheté façonné à la main, technique deux tons.">
   <title>À propos — Caroline Boily · Céramique</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&family=Nunito:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts.css">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -130,6 +128,9 @@
     .foot-bottom { max-width: var(--max); margin: 0 auto; display: flex; align-items: center;
                    justify-content: space-between; font-size: .78rem; color: rgba(255,255,255,.3); }
 
+    .foot-bottom a { transition: color .2s; }
+    .foot-bottom a:hover { color: var(--teal); }
+
     /* RESPONSIVE */
     @media (max-width: 768px) {
       .nav { padding: 0 24px; }
@@ -199,12 +200,6 @@
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-              </svg>
-              <a href="https://instagram.com/carolineboily.ceramique" target="_blank">@carolineboily.ceramique</a>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
               </svg>
               Montréal, Québec
@@ -220,6 +215,7 @@
 <footer>
   <div class="foot-bottom">
     <span>© 2026 Caroline Boily — Céramique. Montréal, Québec.</span>
+    <a href="confidentialite.html">Politique de confidentialité</a>
     <span>Livraison 15&nbsp;$ au Québec et au Canada</span>
   </div>
 </footer>
